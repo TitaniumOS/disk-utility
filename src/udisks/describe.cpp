@@ -39,19 +39,11 @@ std::string formatSize(uint64_t bytes)
     return formatSize(bytes, Locale::system());
 }
 
-static std::string asciiLower(std::string_view text)
-{
-    std::string lower(text);
-    for (char& c : lower)
-        c = char(std::tolower(static_cast<unsigned char>(c)));
-    return lower;
-}
-
 // The multiple a unit stands for; 0 for an unknown one. ASCII units in any
 // case, and the locale's own as formatSize() writes them.
 static uint64_t unitBytes(std::string_view unit, const Locale& locale)
 {
-    const std::string lower = asciiLower(unit);
+    const std::string lower = cutefish::base::strings::toAsciiLower(unit);
     if (lower == "b")
         return 1;
     uint64_t decimal = 1;
@@ -69,7 +61,7 @@ static uint64_t unitBytes(std::string_view unit, const Locale& locale)
     for (int power = 0; power <= 4; ++power, multiple *= 1000) {
         const std::string shown = locale.formattedDataSize(int64_t(multiple), 0, Locale::DataSizeFormat::Si);
         const size_t space = shown.find(' ');
-        if (space != std::string::npos && asciiLower(shown.substr(space + 1)) == lower)
+        if (space != std::string::npos && cutefish::base::strings::toAsciiLower(shown.substr(space + 1)) == lower)
             return multiple;
     }
     return 0;

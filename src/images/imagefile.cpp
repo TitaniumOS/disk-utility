@@ -6,6 +6,7 @@
 #include "udisks/model.h"
 
 #include "base/i18n.h"
+#include "base/strings.h"
 
 #include <algorithm>
 #include <cctype>
@@ -26,10 +27,7 @@ namespace images {
 
 static std::string lowerExtension(const std::string& path)
 {
-    std::string extension = std::filesystem::path(path).extension().string();
-    std::transform(extension.begin(), extension.end(), extension.begin(),
-                   [](unsigned char c) { return char(std::tolower(c)); });
-    return extension;
+    return cutefish::base::strings::toAsciiLower(std::filesystem::path(path).extension().string());
 }
 
 const std::vector<std::string>& imagePatterns()

@@ -3,7 +3,6 @@
 
 #include "udisks/system.h"
 
-#include <cctype>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
@@ -11,6 +10,8 @@
 
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
+
+#include "base/strings.h"
 
 namespace udisks {
 
@@ -117,9 +118,7 @@ static uint64_t nodeNumber(const std::string& path)
 
 bool isBootPartitionType(const std::string& type)
 {
-    std::string lower;
-    for (char c : type)
-        lower.push_back(char(std::tolower(static_cast<unsigned char>(c))));
+    const std::string lower = cutefish::base::strings::toAsciiLower(type);
     return lower == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" || lower == "21686148-6449-6e6f-744e-656564454649"
             || lower == "bc13c2ff-59e6-4262-a352-b275fd6f7172" || lower == "0xef" || lower == "0xea";
 }

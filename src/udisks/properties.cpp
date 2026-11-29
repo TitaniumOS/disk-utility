@@ -9,6 +9,7 @@
 
 #include "base/i18n.h"
 #include "base/locale.h"
+#include "base/strings.h"
 
 #include <sys/sysmacros.h>
 
@@ -96,15 +97,9 @@ static constexpr NamedType kMbrTypes[] = {
     {"0xfd", trNoop("Linux RAID")},
 };
 
-static std::string lower(std::string text)
-{
-    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return char(std::tolower(c)); });
-    return text;
-}
-
 std::string partitionTypeName(const std::string& tableType, const std::string& type)
 {
-    std::string key = lower(type);
+    std::string key = cutefish::base::strings::toAsciiLower(type);
     if (tableType == "dos") {
         // UDisks2 writes "0x7" as well as "0x07".
         if (key.size() == 3 && key.starts_with("0x"))
@@ -510,9 +505,7 @@ static std::string specific(const Model& model, const std::string& interface, co
     if (interface == interface::kPartition && name == "Flags")
         return partitionFlagsText(tableTypeOf(model, object), anyUnsigned(value));
     if (name == "HintEncryptionType") {
-        std::string type = value.value<std::string>();
-        std::transform(type.begin(), type.end(), type.begin(), [](unsigned char c) { return char(std::toupper(c)); });
-        return type;
+        return cutefish::base::strings::toAsciiUpper(value.value<std::string>());
     }
     return generic(model, value);
 }

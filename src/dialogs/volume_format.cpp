@@ -6,8 +6,8 @@
 #include "udisks/operations.h"
 
 #include "base/i18n.h"
+#include "base/strings.h"
 
-#include <cctype>
 #include <string_view>
 
 using cutefish::i18n::format;
@@ -123,10 +123,7 @@ std::string normalizedLabel(const std::string& type, const std::string& label)
 {
     if (type != "vfat")
         return label;
-    std::string upper = label;
-    for (char& c : upper)
-        c = char(std::toupper(static_cast<unsigned char>(c)));
-    return upper;
+    return cutefish::base::strings::toAsciiUpper(label);
 }
 
 std::string defaultLabel(const std::string& type)
