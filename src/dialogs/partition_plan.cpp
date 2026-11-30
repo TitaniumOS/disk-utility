@@ -10,8 +10,8 @@
 
 #include <algorithm>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using titanium::i18n::format;
+using titanium::i18n::tr;
 using udisks::Model;
 using udisks::Object;
 

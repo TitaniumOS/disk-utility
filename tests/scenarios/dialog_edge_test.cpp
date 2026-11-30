@@ -15,10 +15,10 @@
 #include <tuple>
 #include <vector>
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 using namespace udisks::fake;
-using cutefish::base::dbus::Variant;
-using cutefish::base::dbus::VariantMap;
+using titanium::base::dbus::Variant;
+using titanium::base::dbus::VariantMap;
 
 static std::unique_ptr<TestDriver> over(TestDriver& driver)
 {

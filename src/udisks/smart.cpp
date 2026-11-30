@@ -14,9 +14,9 @@
 #include <optional>
 #include <tuple>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using titanium::i18n::format;
+using titanium::i18n::tr;
+using titanium::i18n::trn;
 
 namespace udisks {
 

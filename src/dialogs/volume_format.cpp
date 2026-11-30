@@ -10,8 +10,8 @@
 
 #include <string_view>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using titanium::i18n::format;
+using titanium::i18n::tr;
 
 namespace dialogs {
 
@@ -123,7 +123,7 @@ std::string normalizedLabel(const std::string& type, const std::string& label)
 {
     if (type != "vfat")
         return label;
-    return cutefish::base::strings::toAsciiUpper(label);
+    return titanium::base::strings::toAsciiUpper(label);
 }
 
 std::string defaultLabel(const std::string& type)

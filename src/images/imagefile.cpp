@@ -20,14 +20,14 @@
 #include <sys/statvfs.h>
 #include <unistd.h>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using titanium::i18n::format;
+using titanium::i18n::tr;
 
 namespace images {
 
 static std::string lowerExtension(const std::string& path)
 {
-    return cutefish::base::strings::toAsciiLower(std::filesystem::path(path).extension().string());
+    return titanium::base::strings::toAsciiLower(std::filesystem::path(path).extension().string());
 }
 
 const std::vector<std::string>& imagePatterns()

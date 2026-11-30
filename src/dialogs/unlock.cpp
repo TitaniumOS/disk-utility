@@ -17,9 +17,9 @@
 #include "ui/text_field.h"
 #include "ui/window.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace titanium::ui;
+using titanium::i18n::format;
+using titanium::i18n::tr;
 
 namespace dialogs {
 

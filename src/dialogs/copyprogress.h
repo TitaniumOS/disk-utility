@@ -10,7 +10,7 @@
 #include <memory>
 #include <string>
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class DialogButton;
 class DialogWindow;
 class Label;
@@ -52,12 +52,12 @@ private:
 
     views::Context& m_context;
     std::string m_doneMessage;
-    std::unique_ptr<cutefish::ui::DialogWindow> m_dialog;
-    cutefish::ui::ProgressBar* m_bar;
-    cutefish::ui::Label* m_status;
-    cutefish::ui::Label* m_timeLeft;
+    std::unique_ptr<titanium::ui::DialogWindow> m_dialog;
+    titanium::ui::ProgressBar* m_bar;
+    titanium::ui::Label* m_status;
+    titanium::ui::Label* m_timeLeft;
     Footnote* m_error;
-    cutefish::ui::DialogButton* m_stop;
+    titanium::ui::DialogButton* m_stop;
     images::Transfer m_transfer;
     images::RateMeter m_meter;
     bool m_ontoBlock = false;

@@ -13,8 +13,8 @@
 #include <pwd.h>
 #include <sys/stat.h>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using titanium::i18n::format;
+using titanium::i18n::tr;
 
 namespace views {
 
