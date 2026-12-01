@@ -97,6 +97,11 @@ titanium_add_translations(titanium-disk-utility SOURCES src DESKTOP_FILES titani
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/titanium-disk-utility.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
+# The application's AppStream metainfo, so the software catalog
+# (the App Store) describes it.
+install(FILES org.titanium.disk-utility.metainfo.xml
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
